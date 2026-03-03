@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 14% 6%;
+    --foreground: 0 0% 96%;
+
+    --card: 220 12% 10%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 220 12% 10%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 25 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 15%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 220 10% 14%;
+    --muted-foreground: 220 8% 55%;
+
+    --accent: 25 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --ring: 25 100% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 14% 8%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 25 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 14%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 10% 14%;
+    --sidebar-ring: 25 100% 55%;
+
+    --gradient-fire: linear-gradient(135deg, hsl(25 100% 55%), hsl(10 100% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 14% 8%), hsl(220 14% 4%));
+    --shadow-glow: 0 0 30px hsl(25 100% 55% / 0.3);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+}
+
+@layer components {
+  .gym-card {
+    @apply bg-card border border-border rounded-xl shadow-[var(--shadow-card)];
+  }
+
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    @apply text-4xl font-bold text-foreground;
+  }
+
+  .badge-active {
+    @apply bg-success/20 text-success border border-success/30 text-xs px-2 py-0.5 rounded-full;
+  }
+
+  .badge-expired {
+    @apply bg-destructive/20 text-destructive border border-destructive/30 text-xs px-2 py-0.5 rounded-full;
+  }
+
+  .badge-pending {
+    @apply bg-warning/20 text-warning border border-warning/30 text-xs px-2 py-0.5 rounded-full;
+  }
+
+  .nav-link-active {
+    @apply bg-primary/15 text-primary border-l-2 border-primary;
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all cursor-pointer;
+  }
+}
